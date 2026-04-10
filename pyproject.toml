@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "preval"
+dynamic = ["version"]
+description = "AI Agent Observability — trace, evaluate, and debug LLM and voice AI agents in production."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Preval", email = "hello@preval.dev" }]
+keywords = [
+  "ai",
+  "observability",
+  "tracing",
+  "llm",
+  "agents",
+  "openai",
+  "langchain",
+  "crewai",
+  "livekit",
+  "vapi",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "httpx>=0.24.0,<1.0",
+  "opentelemetry-api>=1.20.0,<2.0",
+  "opentelemetry-sdk>=1.20.0,<2.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+openai-assistants = ["openai>=1.0.0"]
+langchain = ["langchain-core>=0.1.0"]
+crewai = ["crewai>=0.40.0"]
+livekit = ["livekit-agents>=0.8.0"]
+vapi = ["fastapi>=0.100.0"]
+deepgram = ["deepgram-sdk>=3.0.0"]
+opentelemetry = ["traceloop-sdk>=0.30.0"]
+all = [
+  "openai>=1.0.0",
+  "langchain-core>=0.1.0",
+  "crewai>=0.40.0",
+  "livekit-agents>=0.8.0",
+  "fastapi>=0.100.0",
+  "deepgram-sdk>=3.0.0",
+  "traceloop-sdk>=0.30.0",
+]
+dev = [
+  "pytest>=7.0",
+  "pytest-asyncio>=0.21",
+  "ruff>=0.1.0",
+  "build>=1.0",
+  "twine>=5.0",
+  "readme-renderer>=42.0",
+]
+
+[project.urls]
+Homepage = "https://preval.dev"
+Documentation = "https://docs.preval.dev"
+Repository = "https://github.com/preval-dev/preval-python-sdk"
+"Bug Tracker" = "https://github.com/preval-dev/preval-python-sdk/issues"
+Changelog = "https://github.com/preval-dev/preval-python-sdk/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/preval/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/preval"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/preval/**/*.py",
+  "src/preval/py.typed",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
