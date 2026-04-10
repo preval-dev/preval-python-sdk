@@ -2,18 +2,15 @@
 
 Usage:
     pip install preval[opentelemetry] google-cloud-aiplatform
-    # Configure GCP: gcloud auth application-default login
+    # gcloud auth application-default login
     export PREVAL_API_KEY="pk_..."
     python vertex_chat.py
 """
 
 import os
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "vertex-example"),
-)
+p = init_preval("vertex-example")
 p.init_opentelemetry()
 
 import vertexai

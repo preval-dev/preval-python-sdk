@@ -60,6 +60,7 @@ class AsyncBatchTransport:
                 base_url=self._base_url,
                 timeout=_DEFAULT_TIMEOUT,
                 headers={
+                    "X-API-Key": self._api_key,
                     "Authorization": f"Bearer {self._api_key}",
                     "Content-Type": "application/json",
                     "Content-Encoding": "gzip",

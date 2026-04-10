@@ -4,17 +4,13 @@ Usage:
     pip install preval[opentelemetry] openai
     export OPENAI_API_KEY="sk-..."
     export PREVAL_API_KEY="pk_..."
+    # Optional: export PREVAL_BASE_URL="http://localhost:8080"  (for local dev)
     python openai_chat.py
 """
 
-import os
-import preval
+from _common import init_preval
 
-# Initialize Preval — auto-instruments all OpenAI calls
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "openai-example"),
-)
+p = init_preval("openai-example")
 p.init_opentelemetry()
 
 # Your normal OpenAI code — zero changes needed

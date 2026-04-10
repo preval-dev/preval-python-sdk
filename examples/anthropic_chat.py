@@ -7,13 +7,9 @@ Usage:
     python anthropic_chat.py
 """
 
-import os
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "anthropic-example"),
-)
+p = init_preval("anthropic-example")
 p.init_opentelemetry()
 
 from anthropic import Anthropic

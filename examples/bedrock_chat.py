@@ -2,19 +2,15 @@
 
 Usage:
     pip install preval[opentelemetry] boto3
-    # Configure AWS credentials: aws configure
+    # aws configure
     export PREVAL_API_KEY="pk_..."
     python bedrock_chat.py
 """
 
-import os
 import json
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "bedrock-example"),
-)
+p = init_preval("bedrock-example")
 p.init_opentelemetry()
 
 import boto3
@@ -27,9 +23,7 @@ response = client.invoke_model(
     body=json.dumps({
         "anthropic_version": "bedrock-2023-05-31",
         "max_tokens": 256,
-        "messages": [
-            {"role": "user", "content": "What is AWS Bedrock? One sentence."},
-        ],
+        "messages": [{"role": "user", "content": "What is AWS Bedrock? One sentence."}],
     }),
 )
 

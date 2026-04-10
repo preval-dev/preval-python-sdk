@@ -1,24 +1,18 @@
 """Pipecat voice pipeline with Preval tracing.
 
-Pipecat is a framework for building voice and multimodal AI agents.
-Preval auto-traces via OpenTelemetry since Pipecat uses standard LLM clients.
-
 Usage:
     pip install preval[opentelemetry] pipecat-ai[daily,openai,silero]
     export OPENAI_API_KEY="sk-..."
-    export DAILY_API_KEY="..."  # for Daily.co transport
+    export DAILY_API_KEY="..."
     export PREVAL_API_KEY="pk_..."
     python pipecat_voice.py
 """
 
 import os
 import asyncio
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "pipecat-example"),
-)
+p = init_preval("pipecat-example")
 p.init_opentelemetry()
 
 from pipecat.pipeline.pipeline import Pipeline
@@ -36,17 +30,8 @@ async def main():
         params=DailyParams(audio_out_enabled=True),
     )
 
-    llm = OpenAILLMService(
-        api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4.1-mini",
-    )
-
-    pipeline = Pipeline([
-        transport.input(),
-        llm,
-        transport.output(),
-    ])
-
+    llm = OpenAILLMService(api_key=os.environ["OPENAI_API_KEY"], model="gpt-4.1-mini")
+    pipeline = Pipeline([transport.input(), llm, transport.output()])
     task = PipelineTask(pipeline)
     runner = PipelineRunner()
 

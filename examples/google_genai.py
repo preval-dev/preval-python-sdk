@@ -8,12 +8,9 @@ Usage:
 """
 
 import os
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "google-genai-example"),
-)
+p = init_preval("google-genai-example")
 p.init_opentelemetry()
 
 import google.generativeai as genai

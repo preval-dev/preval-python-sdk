@@ -1,7 +1,5 @@
 """LangChain RAG chain with Preval tracing.
 
-Traces every chain step: prompt template, LLM call, retriever, tool use.
-
 Usage:
     pip install preval[langchain] langchain-openai
     export OPENAI_API_KEY="sk-..."
@@ -9,22 +7,15 @@ Usage:
     python langchain_rag.py
 """
 
-import os
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "langchain-example"),
-)
-
-# Get the Preval callback handler — it auto-captures chains, LLM calls, tools
+p = init_preval("langchain-example")
 handler = p.langchain_handler()
 
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-# Build a simple chain
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are an expert in {topic}. Answer concisely."),
     ("user", "{question}"),
@@ -32,7 +23,6 @@ prompt = ChatPromptTemplate.from_messages([
 llm = ChatOpenAI(model="gpt-4.1-mini")
 chain = prompt | llm | StrOutputParser()
 
-# Run with the Preval callback — every step is traced
 result = chain.invoke(
     {"topic": "AI observability", "question": "Why do LLM apps need tracing?"},
     config={"callbacks": [handler]},

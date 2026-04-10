@@ -7,13 +7,9 @@ Usage:
     python groq_chat.py
 """
 
-import os
-import preval
+from _common import init_preval
 
-p = preval.init(
-    api_key=os.environ["PREVAL_API_KEY"],
-    project=os.getenv("PREVAL_PROJECT", "groq-example"),
-)
+p = init_preval("groq-example")
 p.init_opentelemetry()
 
 from groq import Groq
